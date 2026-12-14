@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>G-IT | Gerador de README</title>
+
+    <link rel="icon" href="./ASSETS/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./CSS/style.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- CABEÇALHO -->
+    <header class="header">
+      <div class="container header-content">
+        <a href="index.html" class="brand">
+          <img src="./ASSETS/logo.svg" alt="Logo G-IT" />
+          <span>G-IT</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- BANNER -->
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <span class="hero-label">GERADOR DE README</span>
+
+          <h1>
+            Menos tempo documentando.
+            <span>Mais tempo desenvolvendo.</span>
+          </h1>
+
+          <p>
+            Crie um README personalizado para seu projeto de maneira simples,
+            rápida e gratuita.
+          </p>
+
+          <a href="#formulario" class="btn btn-primary"> Começar agora </a>
+        </div>
+
+        <div class="hero-image">
+          <img src="./ASSETS/logo.svg" alt="Símbolo G-IT" />
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container">
+      <section class="form-section" id="formulario">
+        <div class="section-heading">
+          <span class="section-label">VAMOS COMEÇAR</span>
+          <h2>Informações do projeto</h2>
+          <p>Personalize seu README com as informações do projeto.</p>
+          <p class="required-info">* Campos obrigatórios</p>
+        </div>
+
+        <form id="readmeForm">
+          <!-- INFORMAÇÕES ESSENCIAIS -->
+
+          <div class="form-category">
+            <h3>Informações essenciais</h3>
+            <p>Informações mínimas para gerar seu README.</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="nome">
+                Nome do projeto <span class="required">*</span>
+              </label>
+              <input
+                type="text"
+                id="nome"
+                placeholder="Ex.: Meu projeto"
+                required
+              />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="descricao">
+                Descrição <span class="required">*</span>
+              </label>
+              <textarea
+                id="descricao"
+                rows="4"
+                placeholder="Qual é o objetivo do seu projeto?"
+                required
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- INFORMAÇÕES RECOMENDADAS -->
+
+          <div class="form-category">
+            <h3>Informações recomendadas</h3>
+            <p>Deixe seu README mais completo e informativo.</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="tecnologias">Tecnologias</label>
+              <textarea
+                id="tecnologias"
+                rows="4"
+                placeholder="Informe uma tecnologia por linha"
+              ></textarea>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="funcionalidades">Funcionalidades</label>
+              <textarea
+                id="funcionalidades"
+                rows="4"
+                placeholder="Informe uma funcionalidade por linha"
+              ></textarea>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="instalacao">Instruções de instalação</label>
+              <textarea
+                id="instalacao"
+                rows="4"
+                placeholder="Como instalar e executar o projeto?"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- INFORMAÇÕES COMPLEMENTARES -->
+
+          <div class="form-category">
+            <h3>Informações complementares</h3>
+            <p>Todos os campos abaixo são opcionais.</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="autor">Autor</label>
+              <input type="text" id="autor" placeholder="Seu nome" />
+            </div>
+
+            <div class="form-group">
+              <label for="repositorio">Repositório</label>
+              <input
+                type="url"
+                id="repositorio"
+                placeholder="https://github.com/..."
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="demonstracao">Link da demonstração</label>
+              <input type="url" id="demonstracao" placeholder="https://..." />
+            </div>
+
+            <div class="form-group">
+              <label for="licenca">Licença</label>
+              <select id="licenca">
+                <option value="">Não incluir licença</option>
+                <option value="MIT">MIT</option>
+                <option value="Apache 2.0">Apache 2.0</option>
+                <option value="GPL 3.0">GPL 3.0</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- SEÇÕES OPCIONAIS -->
+          <fieldset class="optional-section">
+            <legend>Seções adicionais (opcionais)</legend>
+
+            <p class="optional-description">
+              Selecione as seções que deseja incluir no README.
+            </p>
+
+            <!-- BADGES -->
+
+            <div class="optional-item">
+              <label class="checkbox-item">
+                <input type="checkbox" id="badges" />
+                Badges de tecnologias
+              </label>
+
+              <div class="optional-fields" id="camposBadges" hidden>
+                <p>
+                  As badges serão geradas com base nas tecnologias informadas.
+                </p>
+              </div>
+            </div>
+
+            <!-- SCREENSHOTS -->
+
+            <div class="optional-item">
+              <label class="checkbox-item">
+                <input type="checkbox" id="screenshots" />
+                Screenshots
+              </label>
+
+              <div class="optional-fields" id="camposScreenshots" hidden>
+                <div id="listaScreenshots">
+                  <div class="screenshot-item">
+                    <div class="form-group">
+                      <label for="imagemUrl1"> URL ou caminho da imagem </label>
+
+                      <input
+                        type="text"
+                        id="imagemUrl1"
+                        class="imagem-url"
+                        placeholder="./screenshots/home.png"
+                      />
+                    </div>
+
+                    <div class="form-group">
+                      <label for="imagemDescricao1">
+                        Descrição da imagem
+                      </label>
+
+                      <input
+                        type="text"
+                        id="imagemDescricao1"
+                        class="imagem-descricao"
+                        placeholder="Ex.: Tela inicial do projeto"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <button type="button" id="btnAdicionarImagem">
+                  + Adicionar imagem
+                </button>
+              </div>
+            </div>
+
+            <!-- CONTRIBUIÇÕES -->
+
+            <div class="optional-item">
+              <label class="checkbox-item">
+                <input type="checkbox" id="contribuicoes" />
+                Contribuições
+              </label>
+
+              <div class="optional-fields" id="camposContribuicoes" hidden>
+                <div class="form-group">
+                  <label for="textoContribuicoes">
+                    Orientações para contribuir
+                  </label>
+
+                  <textarea
+                    id="textoContribuicoes"
+                    rows="4"
+                    placeholder="Contribuições são bem-vindas! Faça um fork do projeto, realize suas alterações e abra um Pull Request."
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- CONTATO -->
+
+            <div class="optional-item">
+              <label class="checkbox-item">
+                <input type="checkbox" id="contato" />
+                Contato
+              </label>
+
+              <div class="optional-fields" id="camposContato" hidden>
+                <div class="form-group">
+                  <label for="emailContato">E-mail</label>
+                  <input
+                    type="email"
+                    id="emailContato"
+                    placeholder="seu@email.com"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="githubContato">GitHub</label>
+                  <input
+                    type="url"
+                    id="githubContato"
+                    placeholder="https://github.com/..."
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="linkedinContato">LinkedIn</label>
+                  <input
+                    type="url"
+                    id="linkedinContato"
+                    placeholder="https://linkedin.com/in/..."
+                  />
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- BOTÕES -->
+          <div class="actions">
+            <button type="button" id="btnGerar" class="btn btn-primary">
+              Gerar README
+            </button>
+
+            <button type="button" id="btnCopiar" class="btn btn-outline">
+              Copiar
+            </button>
+
+            <button type="button" id="btnBaixar" class="btn btn-download">
+              Baixar .md
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- RESULTADO -->
+      <section class="preview-section">
+        <div class="resultado-grid">
+          <!-- Markdown original -->
+          <div class="resultado-coluna">
+            <div class="preview-header">
+              <h2>Seu README</h2>
+              <span>Markdown</span>
+            </div>
+
+            <textarea
+              id="resultado"
+              placeholder="Seu README será exibido aqui..."
+              readonly
+            ></textarea>
+          </div>
+
+          <!-- Prévia formatada -->
+          <div class="resultado-coluna">
+            <div class="preview-header">
+              <h2>Prévia do README</h2>
+              <span>Preview</span>
+            </div>
+
+            <div id="previa"></div>
+          </div>
+        </div>
+
+        <p id="mensagem" role="status"></p>
+      </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+      <div class="container footer-content">
+        <div class="footer-brand">
+          <img src="./ASSETS/logo.svg" alt="Logo G-IT" />
+          <strong>G-IT</strong>
+        </div>
+
+        <p>Desenvolvido por Letícia Pereira Morais de Araújo.</p>
+      </div>
+    </footer>
+
+    <!-- Biblioteca Marked -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@18.3.0/lib/marked.umd.js"></script>
+    <!-- Biblioteca DOMPurify -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"></script>
+    <script src="./JS/validacoes.js"></script>
+    <script src="./JS/script.js"></script>
+  </body>
+</html>
